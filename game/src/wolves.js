@@ -103,11 +103,19 @@ DW.WolfAI = (function () {
       ctx.arc(27, -10, 2.6, 0, Math.PI * 2);
       ctx.fill();
       ctx.restore();
+      // Held wolves carry no per-wolf text any more: the single HUD line
+      // below the pips states how many are held, so the label is never
+      // repeated over the night sand. Each held wolf instead gets one
+      // small flame badge above it, marking the light that holds it.
       if (w.state === 'held') {
-        ctx.fillStyle = '#ffe9a8';
-        ctx.font = 'bold 11px sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText('HELD BY THE LIGHT', w.x, w.y - 34);
+        ctx.fillStyle = '#ff8a3d';
+        ctx.beginPath();
+        ctx.ellipse(w.x, w.y - 36, 6, 9, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#ffd94d';
+        ctx.beginPath();
+        ctx.ellipse(w.x, w.y - 34, 3, 5, 0, 0, Math.PI * 2);
+        ctx.fill();
       }
     }
   }

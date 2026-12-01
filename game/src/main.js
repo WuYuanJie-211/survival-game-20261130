@@ -103,8 +103,16 @@ function drawPlayer(ctx, state) {
   ctx.beginPath();
   ctx.ellipse(0, -32, 11, 7, 0, 0, Math.PI * 2);
   ctx.fill();
-  // Chop swing.
+  // Chop swing: a pale motion arc, the wooden handle, and a steel axe
+  // head at its tip, so the swing reads clearly even at thumbnail size.
   if (p.chopT > 0) {
+    var a0 = p.face > 0 ? -1.13 : -2.79;
+    var a1 = p.face > 0 ? -0.35 : -2.01;
+    ctx.strokeStyle = 'rgba(255,255,255,0.55)';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.arc(p.face * 12, -8, 38, a0, a1);
+    ctx.stroke();
     ctx.strokeStyle = '#7a5230';
     ctx.lineWidth = 4;
     var sw = Math.sin((1 - p.chopT / DW.CFG.chopTime) * Math.PI) * 14;
@@ -112,11 +120,23 @@ function drawPlayer(ctx, state) {
     ctx.moveTo(p.face * 12, -8);
     ctx.lineTo(p.face * (26 + sw), -20 - sw);
     ctx.stroke();
+    ctx.fillStyle = '#c8ccd4';
+    ctx.strokeStyle = '#5a5a5a';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.arc(p.face * (26 + sw), -20 - sw, 6, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
   }
   ctx.restore();
-  // Name tag.
-  ctx.fillStyle = '#fff3c4';
+  // Name tag, on a dark pill so it reads over fire glow and bright sand.
   ctx.font = 'bold 12px sans-serif';
+  var tw = ctx.measureText('WREN').width;
+  ctx.fillStyle = 'rgba(10,12,24,0.62)';
+  ctx.beginPath();
+  ctx.roundRect(p.x - tw / 2 - 7, p.y - 56, tw + 14, 17);
+  ctx.fill();
+  ctx.fillStyle = '#fff3c4';
   ctx.textAlign = 'center';
   ctx.fillText('WREN', p.x, p.y - 44);
 }

@@ -71,6 +71,23 @@ DW.HudRenderer = (function () {
       ctx.arc(600 + i * 22, 50, 7, 0, Math.PI * 2);
       ctx.fill();
     }
+    // One dark-backed line for wolves held at the firelight — the only
+    // held-wolf text in the game, bold and high contrast so it reads even
+    // at thumbnail size.
+    var held = 0;
+    for (var h = 0; h < state.wolves.length; h++) if (state.wolves[h].state === 'held') held++;
+    if (held > 0) {
+      var heldLine = held + (held === 1 ? ' WOLF' : ' WOLVES') + ' HELD BY THE FIRELIGHT';
+      ctx.font = 'bold 16px sans-serif';
+      var heldW = ctx.measureText(heldLine).width;
+      ctx.fillStyle = 'rgba(8,10,22,0.78)';
+      ctx.beginPath();
+      ctx.roundRect(584, 66, heldW + 20, 26);
+      ctx.fill();
+      ctx.fillStyle = '#ffd94d';
+      ctx.textAlign = 'left';
+      ctx.fillText(heldLine, 594, 84);
+    }
     // Fire fuel gauge.
     if (state.fire.built) {
       woodPanel(ctx, 12, 82, 220, 34);
@@ -118,14 +135,21 @@ DW.HudRenderer = (function () {
       ctx.fillText(state.banner, DW.W / 2, DW.H / 2);
       ctx.restore();
     }
-    // Floaters.
+    // Floaters: a dark pill behind the gain text so it reads over sand,
+    // sea and firelight alike.
     for (var f = 0; f < state.floaters.length; f++) {
       var fl = state.floaters[f];
       ctx.globalAlpha = DW.clamp(fl.t, 0, 1);
-      ctx.fillStyle = fl.color;
       ctx.font = 'bold 15px sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillText(fl.text, fl.x, fl.y - (1.2 - fl.t) * 30);
+      var flY = fl.y - (1.2 - fl.t) * 30;
+      var flW = ctx.measureText(fl.text).width;
+      ctx.fillStyle = 'rgba(10,12,24,0.62)';
+      ctx.beginPath();
+      ctx.roundRect(fl.x - flW / 2 - 7, flY - 14, flW + 14, 19);
+      ctx.fill();
+      ctx.fillStyle = fl.color;
+      ctx.fillText(fl.text, fl.x, flY);
       ctx.globalAlpha = 1;
     }
     if (state.mode === 'title') drawTitle(ctx);

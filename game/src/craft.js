@@ -154,8 +154,16 @@ DW.CraftSystem = (function () {
       ctx.stroke();
     }
     if (sh.progress < 1) {
+      // Dark rounded backing: the hint must read over the pale driftwood
+      // pile and sand underneath it. Set a touch larger so it holds up
+      // at thumbnail size.
+      ctx.font = 'bold 14px sans-serif';
+      var hintW = ctx.measureText('HALF BUILT — press 2').width;
+      ctx.fillStyle = 'rgba(20,12,6,0.78)';
+      ctx.beginPath();
+      ctx.roundRect(-hintW / 2 - 8, 16, hintW + 16, 22);
+      ctx.fill();
       ctx.fillStyle = '#fff3c4';
-      ctx.font = 'bold 13px sans-serif';
       ctx.textAlign = 'center';
       ctx.fillText('HALF BUILT — press 2', 0, 30);
     }
