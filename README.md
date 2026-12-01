@@ -1,8 +1,8 @@
 # DRIFTWOOD — Survive Three Nights
 
-[![Rank](https://make.fun/badge/best-survival-game-20261130-2200/rank)](https://make.fun/bounty/best-survival-game-20261130-2200)
-[![Reward](https://make.fun/badge/best-survival-game-20261130-2200/reward)](https://make.fun/bounty/best-survival-game-20261130-2200)
-[View the bounty](https://make.fun/bounty/best-survival-game-20261130-2200)
+[![best-survival-game-20261130-2200](https://make.fun/badge/best-survival-game-20261130-2200.svg)](https://make.fun/bounty/best-survival-game-20261130-2200)
+[![rank](https://make.fun/badge/best-survival-game-20261130-2200/WuYuanJie-211/survival-game-20261130/rank.svg)](https://make.fun/bounty/best-survival-game-20261130-2200)
+[![reward](https://make.fun/badge/best-survival-game-20261130-2200/WuYuanJie-211/survival-game-20261130/reward.svg)](https://make.fun/bounty/best-survival-game-20261130-2200)
 
 A complete original survival game for the make.fun "Make the best survival game" bounty. You are Wren, a castaway on a tidal isle. Gather driftwood, stone, berries and fiber by day, build a campfire and a lean-to before dark, and stay inside the firelight when the gloom wolves come out at night. Survive 3 nights to win.
 
